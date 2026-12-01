@@ -4,7 +4,7 @@
 //   fr3Theme.set("fc1")  switches back to the default
 //
 // Colours and font names change with the attribute (site/css/tokens.css already has both themes).
-// This file only adds the Google Fonts stylesheets a theme needs, the first time it is used.
+// This file only adds the self-hosted font stylesheet a theme needs (site/css/fonts*.css), the first time it is used.
 // No page reload. Until the font files arrive, text shows in the fallback font for a moment.
 // Font lists come from site/theme-fonts.js (generated from tokens/).
 (function () {
