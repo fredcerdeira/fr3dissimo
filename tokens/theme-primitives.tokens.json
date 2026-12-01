@@ -4,12 +4,12 @@
   "$source": "Figma: Fred's Playground (29HCuuNGbeWkFdUy6dHEsR), page 'fr3dissimo Tokens'",
   "$note": "Values are per theme. fc1 is the original look. fc2 values are placeholders until chosen.",
   "$fonts": {
-    "$note": "Google Fonts stylesheets each theme needs. fc1 is also linked statically in index.html, and the loader skips URLs already on the page. fc2 loads on first switch (site/theme.js).",
+    "$note": "Self-hosted font stylesheets each theme needs (built by scripts/build-fonts.py; Google Fonts did not load in the Instagram in-app browser). fc1 is also linked statically in index.html, and the loader skips URLs already on the page. fc2 loads on first switch (site/theme.js).",
     "fc1": [
-      "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62,900&family=Barlow:wght@400;600;700&family=Space+Mono&display=swap"
+      "site/css/fonts.css"
     ],
     "fc2": [
-      "https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&family=Oswald:wght@400;600;700&display=swap"
+      "site/css/fonts-fc2.css"
     ]
   },
 

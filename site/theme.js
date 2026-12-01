@@ -12,7 +12,7 @@
 
   function loadFonts(theme) {
     const hrefs = sources[theme] || [];
-    const loaded = [...document.querySelectorAll('link[rel="stylesheet"]')].map((l) => l.getAttribute("href"));
+    const loaded = [...document.querySelectorAll('link[rel="stylesheet"]')].map((l) => l.getAttribute("href").split("?")[0]); // ignore the deploy's ?v= stamp
     return Promise.all(
       hrefs
         .filter((href) => !loaded.includes(href))
