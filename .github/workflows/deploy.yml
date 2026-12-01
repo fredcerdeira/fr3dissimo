@@ -36,6 +36,14 @@ jobs:
 
       # GitHub Pages caches every file for 10 minutes and the header can't be changed,
       # so each CSS/JS link gets ?v=<content hash>: a changed file is a new URL.
+      - name: Stamp the site version in the footer (CalVer date + commit)
+        run: |
+          sha=$(git rev-parse --short=7 HEAD)
+          ver="v$(TZ=Europe/Lisbon git log -1 --format=%cd --date=format-local:%Y.%m.%d) · $sha"
+          sed -i "s#commits/main\" target=\"_blank\" rel=\"noopener\" data-version>dev<#commit/$sha\" target=\"_blank\" rel=\"noopener\" data-version>$ver<#" _site/index.html
+          grep -q "data-version>v" _site/index.html
+          echo "$ver"
+
       - name: Stamp CSS and JS links with a version
         run: |
           cd _site
