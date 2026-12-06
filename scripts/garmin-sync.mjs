@@ -39,12 +39,46 @@ export function sportOf(typeKey = "") {
 }
 
 // ---------- API ----------
+// Garmin's personal API sometimes answers 500/504 (Cloudflare) for a few minutes.
+// Every request goes through request(): it waits and tries again on network errors,
+// timeouts, 408, 429 and 5xx. Other 4xx (wrong key, wrong URL) fail straight away.
+const RETRY_WAITS_S = [5, 15, 45];   // wait before attempts 2, 3 and 4
+const TIMEOUT_MS = 30_000;
+
+const isRetryable = (status) => status === 408 || status === 429 || status >= 500;
+
+async function request(url, init, label) {
+  let lastErr = "";
+  let retryAfterS = 0;
+  for (let attempt = 0; attempt <= RETRY_WAITS_S.length; attempt++) {
+    if (attempt > 0) {
+      const wait = Math.max(RETRY_WAITS_S[attempt - 1], retryAfterS);
+      console.warn(`${label}: ${lastErr}. Retry ${attempt}/${RETRY_WAITS_S.length} in ${wait}s…`);
+      await new Promise((r) => setTimeout(r, wait * 1000));
+    }
+    let res;
+    try {
+      res = await fetch(url, { ...init, signal: AbortSignal.timeout(TIMEOUT_MS) });
+    } catch (e) {
+      // DNS, connection reset or timeout: worth another try
+      lastErr = `network error (${e.name}: ${e.message})`;
+      retryAfterS = 0;
+      continue;
+    }
+    if (res.ok) return res;
+    const body = (await res.text()).slice(0, 160);
+    lastErr = `HTTP ${res.status} ${body}`.trim();
+    if (!isRetryable(res.status)) throw new Error(`${label} failed: ${lastErr}`);
+    retryAfterS = Number(res.headers.get("retry-after")) || 0;
+  }
+  throw new Error(`${label} failed after ${RETRY_WAITS_S.length + 1} attempts: ${lastErr}`);
+}
+
 async function getToken(apiKey) {
-  const res = await fetch(BASE + TOKEN_PATH, {
+  const res = await request(BASE + TOKEN_PATH, {
     method: "POST",
     headers: { Authorization: `ApiKey ${apiKey}`, Accept: "*/*" },
-  });
-  if (!res.ok) throw new Error(`Token request failed: HTTP ${res.status} ${await res.text()}`);
+  }, "Token request");
   const body = (await res.text()).trim();
   // Returned as text/plain; tolerate JSON just in case.
   if (body.startsWith("{")) {
@@ -54,19 +88,12 @@ async function getToken(apiKey) {
   return body;
 }
 
-async function apiGet(token, path, params, attempt = 0) {
+async function apiGet(token, path, params) {
   const url = new URL(BASE + path);
   for (const [k, v] of Object.entries(params || {})) url.searchParams.set(k, String(v));
-  const res = await fetch(url, {
+  const res = await request(url, {
     headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
-  });
-  if (res.status === 429 && attempt < 5) {
-    const wait = Math.max(Number(res.headers.get("retry-after")) || 0, 2 ** attempt * 2);
-    console.warn(`Rate limited, waiting ${wait}s…`);
-    await new Promise((r) => setTimeout(r, wait * 1000));
-    return apiGet(token, path, params, attempt + 1);
-  }
-  if (!res.ok) throw new Error(`GET ${path} failed: HTTP ${res.status} ${await res.text()}`);
+  }, `GET ${path}`);
   return res.json();
 }
 
