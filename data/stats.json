@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T23:25:13.310Z",
+  "updatedAt": "2026-12-07T17:09:30.369Z",
   "year": 2026,
   "ytd": {
     "swim": {
@@ -33,20 +33,12 @@
   },
   "typicalWeek": {
     "weeks": 8,
-    "hours": 7.7,
-    "swimKm": 0,
-    "bikeKm": 69,
-    "runKm": 46.7
+    "hours": 7.5,
+    "swimKm": 0.8,
+    "bikeKm": 61.6,
+    "runKm": 43.5
   },
   "weekly": [
-    {
-      "week": "2026-09-14",
-      "swim": 1.35,
-      "bike": 7.14,
-      "run": 3.56,
-      "other": 1.08,
-      "hours": 13.14
-    },
     {
       "week": "2026-09-21",
       "swim": 1.59,
@@ -134,6 +126,14 @@
       "run": 2.14,
       "other": 0.56,
       "hours": 8.67
+    },
+    {
+      "week": "2026-12-07",
+      "swim": 0,
+      "bike": 0,
+      "run": 0,
+      "other": 0,
+      "hours": 0
     }
   ],
   "recent": [
