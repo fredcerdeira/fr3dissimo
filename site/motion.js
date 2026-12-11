@@ -274,4 +274,56 @@
     counters.forEach((c) => io.observe(c.el));
     $$("[data-stat-weekly]").forEach((w) => io.observe(w));
   });
+
+  // Partner offer drawers (toggle/slide)
+  const partnerBtns = $$("[data-partner-toggle]");
+  const partnerPanels = $$("[data-partner-panel]");
+  if (partnerBtns.length && partnerPanels.length) {
+    const closeAll = () => {
+      partnerBtns.forEach((b) => {
+        b.setAttribute("aria-expanded", "false");
+        b.classList.remove("is-open");
+        const hint = b.querySelector(".partner-hint");
+        if (hint) hint.textContent = "+";
+      });
+      partnerPanels.forEach((p) => {
+        p.classList.remove("is-open");
+        p.hidden = true;
+      });
+    };
+    partnerBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.partnerToggle;
+        const panel = partnerPanels.find((p) => p.dataset.partnerPanel === id);
+        if (!panel) return;
+        const wasOpen = btn.getAttribute("aria-expanded") === "true";
+        closeAll();
+        if (!wasOpen) {
+          btn.setAttribute("aria-expanded", "true");
+          btn.classList.add("is-open");
+          const hint = btn.querySelector(".partner-hint");
+          if (hint) hint.textContent = "×";
+          panel.hidden = false;
+          requestAnimationFrame(() => {
+            panel.classList.add("is-open");
+            const r = panel.getBoundingClientRect();
+            if (r.bottom > window.innerHeight || r.top < 0) {
+              panel.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+            }
+          });
+        }
+      });
+    });
+    $$("[data-partner-close]").forEach((c) => c.addEventListener("click", closeAll));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAll(); });
+    $$("[data-copy-coupon]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const code = btn.dataset.copyCoupon;
+        navigator.clipboard?.writeText(code).then(() => {
+          btn.textContent = "Copied!";
+          setTimeout(() => { btn.textContent = "Copy"; }, 1800);
+        });
+      });
+    });
+  }
 })();
