@@ -134,13 +134,14 @@
         h.append(loc);
       }
       const dl = el("dl");
+      const medal = r.medal || (rank === 2 ? "silver" : rank === 3 ? "bronze" : null);
       dl.append(
         field("f-date", "Date", fmtDate(r.date)),
         field("f-disc", "Discipline", LABEL[r.type] || r.type || ""),
         field("f-dist", "Distance", r.distance || ""),
         field("f-time", "Time", r.time || ""),
         detField(detailLabel, detail(r)),
-        placeField(r.place || "", r.medal)
+        placeField(r.place || "", medal)
       );
       li.append(h, dl);
       return li;
