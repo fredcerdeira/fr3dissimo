@@ -53,6 +53,121 @@
   });
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
+  // ---- photo sliders ----
+  $$("[data-slider]").forEach((slider) => {
+    const track = slider.querySelector("[data-slider-track]");
+    const slides = $$(".story-slide", track);
+    const prevBtn = slider.querySelector("[data-slider-prev]");
+    const nextBtn = slider.querySelector("[data-slider-next]");
+    const countEl = slider.querySelector("[data-slider-count]");
+    const dotsEl = slider.querySelector("[data-slider-dots]");
+    const statusEl = slider.querySelector("[data-slider-status]");
+    const total = slides.length;
+    if (!track || total < 2) return;
+
+    let current = 0;
+    const pad = (n) => String(n).padStart(2, "0");
+
+    // Whole-pixel slide widths: fractional widths let a sliver of the previous photo's edge show at the left
+    const fit = () => {
+      const w = track.clientWidth;
+      if (!w) return;
+      slides.forEach((s) => { s.style.flex = `0 0 ${w}px`; s.style.width = `${w}px`; });
+    };
+    fit();
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(() => {
+        fit();
+        track.scrollTo({ left: current * track.clientWidth, behavior: "auto" });
+      }).observe(track);
+    }
+
+    // Build indicator buttons dynamically so adding a slide in HTML just works
+    const dots = slides.map((slide, i) => {
+      slide.setAttribute("aria-label", `${i + 1} of ${total}`);
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "slider-dot";
+      if (i === 0) dot.setAttribute("aria-current", "true");
+      dot.setAttribute("aria-label", `Photo ${i + 1} of ${total}`);
+      dot.addEventListener("click", () => { goTo(i, true); restartAuto(); });
+      dotsEl && dotsEl.appendChild(dot);
+      return dot;
+    });
+
+    const syncUI = (idx, announce) => {
+      current = idx;
+      if (countEl) countEl.textContent = `${pad(idx + 1)} / ${pad(total)}`;
+      dots.forEach((d, i) => {
+        if (i === idx) d.setAttribute("aria-current", "true");
+        else d.removeAttribute("aria-current");
+      });
+      if (announce && statusEl) {
+        const alt = slides[idx].querySelector("img")?.alt || "";
+        statusEl.textContent = `Photo ${idx + 1} of ${total}${alt ? ": " + alt : ""}`;
+      }
+    };
+
+    const goTo = (idx, announce = false) => {
+      const next = (idx + total) % total;
+      track.scrollTo({ left: next * track.clientWidth, behavior: reduce ? "auto" : "smooth" });
+      syncUI(next, announce);
+    };
+
+    // Auto-advance every 5s when visible, paused on hover/focus/hidden tab, disabled for reduced motion
+    let autoTimer = null;
+    let inView = true;
+    let paused = false;
+    const stopAuto = () => { clearInterval(autoTimer); autoTimer = null; };
+    const startAuto = () => {
+      if (reduce || paused || !inView || document.hidden || autoTimer) return;
+      autoTimer = setInterval(() => goTo(current + 1, false), 5000);
+    };
+    const restartAuto = () => { stopAuto(); startAuto(); };
+
+    prevBtn && prevBtn.addEventListener("click", () => { goTo(current - 1, true); restartAuto(); });
+    nextBtn && nextBtn.addEventListener("click", () => { goTo(current + 1, true); restartAuto(); });
+
+    slider.addEventListener("mouseenter", () => { paused = true; stopAuto(); });
+    slider.addEventListener("mouseleave", () => { paused = false; startAuto(); });
+    slider.addEventListener("focusin", () => { paused = true; stopAuto(); });
+    slider.addEventListener("focusout", (e) => {
+      if (!slider.contains(e.relatedTarget)) { paused = false; startAuto(); }
+    });
+    document.addEventListener("visibilitychange", () => (document.hidden ? stopAuto() : startAuto()));
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => {
+        inView = entries[0].isIntersecting;
+        inView ? startAuto() : stopAuto();
+      }, { threshold: 0.25 }).observe(slider);
+    }
+
+    slider.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") { e.preventDefault(); goTo(current - 1, true); restartAuto(); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); goTo(current + 1, true); restartAuto(); }
+      else if (e.key === "Home") { e.preventDefault(); goTo(0, true); restartAuto(); }
+      else if (e.key === "End") { e.preventDefault(); goTo(total - 1, true); restartAuto(); }
+    });
+
+    let scrollTimer;
+    track.addEventListener("scroll", () => {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        const w = track.clientWidth;
+        if (!w) return;
+        const idx = clamp(Math.round(track.scrollLeft / w), 0, total - 1);
+        if (idx !== current) {
+          syncUI(idx, false);
+          restartAuto();
+        }
+      }, 60);
+    }, { passive: true });
+
+    syncUI(0, false);
+    startAuto();
+  });
+
   // ---- hero title ----
   const hero = document.querySelector(".hero");
   requestAnimationFrame(() => requestAnimationFrame(() => hero && hero.classList.add("ready")));

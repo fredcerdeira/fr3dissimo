@@ -106,7 +106,37 @@
         <h2 class="display big" data-reveal>Since<br>2013.</h2>
         <p class="intro d-1" data-reveal>I started running regularly in 2013. In 2014 I discovered trail running, and for six years I focused on its different distances and raced alongside the best in the sport.<br>In 2019 I took up triathlon and kept trail running only as a complement to my training.<br>I'm still hooked on endurance sport.</p>
       </div>
-      <div class="story-photo d-15" data-reveal><img src="img/hero-run.jpg" srcset="img/hero-run-800.jpg 800w, img/hero-run.jpg 1200w" sizes="(max-width: 960px) 100vw, 560px" alt="Running in a road race in Lisbon" data-parallax="-0.12" loading="lazy"></div>
+      <div class="story-slider d-15" data-reveal data-slider role="region" aria-roledescription="carousel" aria-label="About photos">
+        <div class="story-photo">
+          <div class="story-track" data-slider-track tabindex="0" aria-label="Photo slides">
+            <figure class="story-slide" role="group" aria-roledescription="slide" aria-label="1 of 4">
+              <img class="full" src="img/hero-run.jpg" srcset="img/hero-run-800.jpg 800w, img/hero-run.jpg 1200w" sizes="(max-width: 960px) 100vw, 560px" alt="Running in a road race in Lisbon" loading="lazy">
+            </figure>
+            <figure class="story-slide" role="group" aria-roledescription="slide" aria-label="2 of 4">
+              <img class="full op-36-25" src="img/about-tri-run.jpg" srcset="img/about-tri-run-800.jpg 800w, img/about-tri-run.jpg 1024w" sizes="(max-width: 960px) 100vw, 560px" alt="Running the triathlon leg in a yellow and blue tri suit" decoding="async">
+            </figure>
+            <figure class="story-slide" role="group" aria-roledescription="slide" aria-label="3 of 4">
+              <img class="full op-50-100" src="img/about-tri-bike.jpg" srcset="img/about-tri-bike-800.jpg 533w, img/about-tri-bike.jpg 682w" sizes="(max-width: 960px) 100vw, 560px" alt="In the aero position on the time-trial bike at IRONMAN Calella-Barcelona" decoding="async">
+            </figure>
+            <figure class="story-slide" role="group" aria-roledescription="slide" aria-label="4 of 4">
+              <img class="full op-50-30" src="img/about-im-finish.jpg" srcset="img/about-im-finish-800.jpg 682w, img/about-im-finish.jpg 873w" sizes="(max-width: 960px) 100vw, 560px" alt="IRONMAN Barcelona 2024 finish line" decoding="async">
+            </figure>
+          </div>
+        </div>
+        <div class="slider-bar">
+          <span class="mono slider-count" data-slider-count aria-hidden="true">01 / 04</span>
+          <div class="slider-dots" data-slider-dots role="group" aria-label="Choose a photo"></div>
+          <div class="slider-controls">
+            <button type="button" class="slider-btn" data-slider-prev aria-label="Previous photo">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+            </button>
+            <button type="button" class="slider-btn" data-slider-next aria-label="Next photo">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+          <span class="visually-hidden" data-slider-status aria-live="polite"></span>
+        </div>
+      </div>
     </div>
     <ol class="timeline">
       <li data-scrub><span class="mono muted">2019 · Triathlon</span><h3>First triathlon season.</h3><p>Started with a Sprint, loved it and quickly jumped to a Half. I could barely swim :)</p></li>
