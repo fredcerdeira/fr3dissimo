@@ -192,6 +192,8 @@ export function buildStats(activities, now = new Date()) {
   const norm = activities
     .map((a) => ({
       date: localDate(a),
+      // full start time, used only for ordering (never written to stats.json)
+      start: a.startTimeLocal || a.startTimeGMT || localDate(a) || "",
       sport: sportOf(a.activityType?.typeKey),
       trail: (a.activityType?.typeKey || "").toLowerCase().includes("trail"),
       name: a.activityName || "",
@@ -250,7 +252,8 @@ export function buildStats(activities, now = new Date()) {
 
   // Recent sessions (no names by default: they often contain place names)
   const recent = [...norm]
-    .sort((x, y) => (x.date < y.date ? 1 : -1))
+    // newest first; two sessions on the same day are ordered by their start time
+    .sort((x, y) => (x.start < y.start ? 1 : x.start > y.start ? -1 : 0))
     .filter((a) => ["swim", "bike", "run", "multisport"].includes(a.sport))
     .filter((a) => a.hours >= 10 / 60) // skip warm-ups, transitions and other short bits
     .slice(0, RECENT)
