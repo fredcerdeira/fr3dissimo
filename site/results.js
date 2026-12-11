@@ -74,13 +74,23 @@
     else dd.textContent = text;
     return f;
   };
+  const MEDALS = {
+    silver: '<svg class="res-medal" viewBox="0 0 28 32" aria-hidden="true"><path d="M8 1h5l2.5 8H11L8 1Zm12 0h-5l-2.5 8H17L20 1Z" fill="#7D8794"/><path d="M11 1h2l2.5 8h-2L11 1Z" fill="#B5BDC9"/><circle cx="14" cy="20" r="10.5" fill="url(#silver-disc)" stroke="#8B94A2" stroke-width="1.4"/><circle cx="14" cy="20" r="8" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1"/><text x="14" y="24.2" text-anchor="middle" font-size="12" font-weight="900" font-family="var(--display)" fill="#1D2229">2</text></svg>',
+    bronze: '<svg class="res-medal" viewBox="0 0 28 32" aria-hidden="true"><path d="M8 1h5l2.5 8H11L8 1Zm12 0h-5l-2.5 8H17L20 1Z" fill="#8C5A3C"/><path d="M11 1h2l2.5 8h-2L11 1Z" fill="#C48F6C"/><circle cx="14" cy="20" r="10.5" fill="url(#bronze-disc)" stroke="#8A5738" stroke-width="1.4"/><circle cx="14" cy="20" r="8" fill="none" stroke="rgba(255,236,220,.55)" stroke-width="1"/><text x="14" y="24.2" text-anchor="middle" font-size="12" font-weight="900" font-family="var(--display)" fill="#2A190E">3</text></svg>'
+  };
   // "4th · M40-44" / "29th overall" → place + smaller qualifier line
-  const placeField = (place) => {
+  const placeField = (place, medal) => {
     const f = field("f-place", "Place", "");
     const dd = f.querySelector("dd");
+    if (medal && MEDALS[medal]) {
+      dd.classList.add("has-medal");
+      const icon = el("span", "res-medal-wrap");
+      icon.innerHTML = MEDALS[medal];
+      dd.append(icon);
+    }
     const m = /^(.*?)\s*·\s*(.+)$/.exec(place) || /^(\S+)\s+(overall)$/i.exec(place);
     if (m) dd.append(m[1], " ", el("span", "ag", m[2]));
-    else dd.textContent = place;
+    else dd.append(place);
     return f;
   };
 
@@ -130,7 +140,7 @@
         field("f-dist", "Distance", r.distance || ""),
         field("f-time", "Time", r.time || ""),
         detField(detailLabel, detail(r)),
-        placeField(r.place || "")
+        placeField(r.place || "", r.medal)
       );
       li.append(h, dl);
       return li;
