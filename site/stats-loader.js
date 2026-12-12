@@ -71,21 +71,30 @@
         bar.tabIndex = i === stats.weekly.length - 1 ? 0 : -1;
         return bar;
       });
+      let shownAt = 0;
       const show = (i) => {
+        if (!bars[i].classList.contains("on")) shownAt = performance.now();
         bars.forEach((b, j) => b.classList.toggle("on", j === i));
         box.classList.add("is-active");
         if (typical && detail) { detail.textContent = describe(stats.weekly[i]); typical.hidden = true; detail.hidden = false; }
       };
-      const reset = () => {
-        if (box.contains(document.activeElement) || box.matches(":hover")) return;
+      const clear = () => {
         box.classList.remove("is-active");
         bars.forEach((b) => b.classList.remove("on"));
         if (typical && detail) { typical.hidden = false; detail.hidden = true; }
       };
+      const reset = () => {
+        if (box.contains(document.activeElement) || box.matches(":hover")) return;
+        clear();
+      };
       bars.forEach((b, i) => {
         b.addEventListener("pointerenter", () => show(i));
         b.addEventListener("focus", () => show(i));
-        b.addEventListener("click", () => show(i));
+        b.addEventListener("click", () => {
+          // a tap also fires pointerenter/focus first, so only a later click on the shown week resets
+          if (b.classList.contains("on") && performance.now() - shownAt > 400) clear();
+          else show(i);
+        });
         b.addEventListener("keydown", (e) => {
           const j = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : e.key === "Home" ? 0 : e.key === "End" ? bars.length - 1 : null;
           if (j == null || !bars[j]) return;
@@ -115,7 +124,7 @@
     else if (days === 0) el.textContent = "Race day";
   });
 
-  fetch(SRC, { cache: "no-cache" })
+  const load = () => fetch(SRC, { cache: "no-cache" })
     .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
     .then((stats) => {
       fill(stats);
@@ -125,8 +134,15 @@
       console.warn("stats-loader: could not load", SRC, e);
       document.querySelectorAll("[data-stat-recent]").forEach((ul) => {
         const li = document.createElement("li");
-        li.textContent = "Latest sessions couldn't load. Refresh the page to try again.";
+        li.className = "stats-error";
+        const retry = document.createElement("button");
+        retry.type = "button";
+        retry.className = "pill";
+        retry.textContent = "Retry";
+        retry.addEventListener("click", () => { li.textContent = "Loading…"; load(); });
+        li.append("Training data couldn't load. ", retry);
         ul.replaceChildren(li);
       });
     });
+  load();
 })();

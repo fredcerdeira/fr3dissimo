@@ -99,6 +99,7 @@
     const items = [...list.children];
     items.forEach((li, i) => {
       li.classList.toggle("is-hidden", !open && i >= LIMIT);
+      li.hidden = !open && i >= LIMIT;
       // Rows revealed by "Show the full list" restart rowin; stagger them from zero
       if (open && i >= LIMIT) li.style.animationDelay = Math.min(i - LIMIT, 8) * 30 + "ms";
     });
@@ -131,7 +132,7 @@
         const f = flagFor(r);
         if (f) loc.append(f);
         loc.append(r.location);
-        h.append(loc);
+        h.append(el("span", "visually-hidden", ", "), loc);
       }
       const dl = el("dl");
       const medal = r.medal || (rank === 2 ? "silver" : rank === 3 ? "bronze" : null);

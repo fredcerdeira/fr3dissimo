@@ -54,6 +54,8 @@ Add an entry to `data/results.json`. Order doesn't matter, because the list is s
 
 ## Design tokens
 
+Every colour, font and photo tint on the page is a CSS variable generated from the token files below, in three layers. Theme primitives hold the raw values (`--brand-accent: #ff6b2c`), surface roles point at them (`--color-accent-default`), and the stylesheet only uses the roles. Switching the Style dropdown in the footer changes one attribute on `<html>`, and the whole page follows.
+
 Colours, fonts, spacing and photo treatment live in `tokens/`. Figma is the design source: the JSON files mirror the Figma file "Fred's Playground", page "fr3dissimo Tokens".
 
 ### Two axes
@@ -115,7 +117,7 @@ If a font family name changes, update `--font-*` in `tokens/theme-primitives.tok
 
 ### Switching the theme
 
-Use the **Vibe** dropdown at the bottom right of the footer. It calls `fr3Theme.set("fc2")` (or `"fc1"`) from `site/theme.js`, which sets `data-theme` on `<html>` and loads the theme's font stylesheet (`site/css/fonts-fc2.css`) the first time. The first switch to fc2 can flash fallback text while the fonts load. The choice is not saved, so a reload returns to fc1.
+Use the **Style** dropdown at the bottom right of the footer. It calls `fr3Theme.set("fc2")` (or `"fc1"`) from `site/theme.js`, which sets `data-theme` on `<html>` and loads the theme's font stylesheet (`site/css/fonts-fc2.css`) the first time. In browsers with view transitions the page cross-fades to the new theme (instant with reduced motion). The first switch to fc2 can flash fallback text while the fonts load. The choice is not saved, so a reload returns to fc1.
 
 ### Syncing from Figma
 
@@ -123,7 +125,7 @@ When a value changes in Figma, update the matching value in the JSON file (same 
 
 ### Status and open items
 
-- The repo side is committed on `feat/design-tokens-themes`. Nothing is merged to `main` yet.
+- The tokens and the theme switch are live on `main`.
 - fc2's palette and fonts are placeholders.
 - Figma text styles are not created yet. fc2 will need its own set once the values are final.
 - The specimen labels in Figma use Inter, because text fonts cannot be bound to the font-family variables.

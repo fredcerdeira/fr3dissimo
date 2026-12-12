@@ -279,17 +279,27 @@
   const partnerBtns = $$("[data-partner-toggle]");
   const partnerPanels = $$("[data-partner-panel]");
   if (partnerBtns.length && partnerPanels.length) {
+    const setHint = (b, open) => {
+      const hint = b.querySelector(".partner-hint");
+      if (hint) hint.textContent = open ? "Close ×" : "Offer +";
+    };
     const closeAll = () => {
       partnerBtns.forEach((b) => {
         b.setAttribute("aria-expanded", "false");
         b.classList.remove("is-open");
-        const hint = b.querySelector(".partner-hint");
-        if (hint) hint.textContent = "+";
+        setHint(b, false);
       });
       partnerPanels.forEach((p) => {
         p.classList.remove("is-open");
         p.hidden = true;
       });
+    };
+    const openBtn = () => partnerBtns.find((b) => b.getAttribute("aria-expanded") === "true");
+    // closing from inside the drawer hands focus back to the card that opened it
+    const closeAndReturn = () => {
+      const btn = openBtn();
+      closeAll();
+      if (btn) btn.focus();
     };
     partnerBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -301,11 +311,11 @@
         if (!wasOpen) {
           btn.setAttribute("aria-expanded", "true");
           btn.classList.add("is-open");
-          const hint = btn.querySelector(".partner-hint");
-          if (hint) hint.textContent = "×";
+          setHint(btn, true);
           panel.hidden = false;
           requestAnimationFrame(() => {
             panel.classList.add("is-open");
+            panel.focus({ preventScroll: true });
             const r = panel.getBoundingClientRect();
             if (r.bottom > window.innerHeight || r.top < 0) {
               panel.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
@@ -314,16 +324,53 @@
         }
       });
     });
-    $$("[data-partner-close]").forEach((c) => c.addEventListener("click", closeAll));
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAll(); });
+    $$("[data-partner-close]").forEach((c) => c.addEventListener("click", closeAndReturn));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && openBtn()) closeAndReturn(); });
+
+    const status = document.querySelector("[data-coupon-status]");
+    const announce = (msg) => { if (status) { status.textContent = ""; setTimeout(() => (status.textContent = msg), 50); } };
     $$("[data-copy-coupon]").forEach((btn) => {
+      const done = (label, msg) => {
+        btn.textContent = label;
+        announce(msg);
+        setTimeout(() => { btn.textContent = "Copy"; }, 2400);
+      };
+      // no clipboard access (http, old browser, denied): select the code so it can be copied by hand
+      const fallback = (code) => {
+        const el = btn.closest(".coupon-box")?.querySelector(".coupon-code");
+        if (el) {
+          const range = document.createRange();
+          range.selectNodeContents(el);
+          const sel = getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+        }
+        done("Selected", `Couldn't copy automatically. Coupon ${code} is selected, copy it manually.`);
+      };
       btn.addEventListener("click", () => {
         const code = btn.dataset.copyCoupon;
-        navigator.clipboard?.writeText(code).then(() => {
-          btn.textContent = "Copied!";
-          setTimeout(() => { btn.textContent = "Copy"; }, 1800);
-        });
+        if (!navigator.clipboard) return fallback(code);
+        navigator.clipboard.writeText(code).then(() => done("Copied!", `Coupon ${code} copied.`), () => fallback(code));
       });
     });
+  }
+
+  // ---- mark the nav link for the section in view ----
+  const navLinks = $$('.nav nav a[href^="#"]');
+  const sections = navLinks.map((a) => document.getElementById(a.getAttribute("href").slice(1))).filter(Boolean);
+  if (sections.length && "IntersectionObserver" in window) {
+    const visible = new Set();
+    const mark = () => {
+      const current = sections.find((s) => visible.has(s));
+      navLinks.forEach((a) => {
+        if (current && a.getAttribute("href") === `#${current.id}`) a.setAttribute("aria-current", "location");
+        else a.removeAttribute("aria-current");
+      });
+    };
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
+      mark();
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    sections.forEach((s) => spy.observe(s));
   }
 })();
