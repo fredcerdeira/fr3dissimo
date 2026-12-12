@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T08:47:44.914Z",
+  "updatedAt": "2026-12-12T20:50:26.199Z",
   "year": 2026,
   "ytd": {
     "swim": {
@@ -13,16 +13,16 @@
       "hours": 264.7
     },
     "run": {
-      "count": 162,
-      "km": 2088.2,
-      "hours": 165.5
+      "count": 163,
+      "km": 2102.5,
+      "hours": 166.8
     },
     "total": {
-      "count": 442,
-      "km": 10108.3,
-      "hours": 511.7
+      "count": 443,
+      "km": 10122.5,
+      "hours": 512.9
     },
-    "elevationM": 102172,
+    "elevationM": 102464,
     "trail": {
       "count": 10,
       "km": 121.6,
@@ -131,12 +131,18 @@
       "week": "2026-12-07",
       "swim": 3.5,
       "bike": 2.94,
-      "run": 0.83,
+      "run": 2.08,
       "other": 0,
-      "hours": 7.27
+      "hours": 8.52
     }
   ],
   "recent": [
+    {
+      "date": "2026-12-12",
+      "sport": "run",
+      "km": 14.3,
+      "hours": 1.25
+    },
     {
       "date": "2026-12-11",
       "sport": "run",
@@ -160,12 +166,6 @@
       "sport": "swim",
       "km": 3,
       "hours": 1
-    },
-    {
-      "date": "2026-12-08",
-      "sport": "swim",
-      "km": 4.1,
-      "hours": 1.25
     }
   ],
   "trailAllTime": {
