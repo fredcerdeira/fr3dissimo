@@ -28,18 +28,16 @@
     multisport: ["race", "Race"],
   };
   const SVG = "http://www.w3.org/2000/svg";
+  const sessionType = (s) => SESSION[s.indoor ? `${s.sport}-indoor` : s.sport] || SESSION[s.sport] || [];
   function sessionIcon(s) {
-    const [id, label] = SESSION[s.indoor ? `${s.sport}-indoor` : s.sport] || SESSION[s.sport] || [];
+    const [id, label] = sessionType(s);
     if (!id) return [`${SPORT[s.sport] || s.sport} · `];
     const svg = document.createElementNS(SVG, "svg");
     svg.setAttribute("class", "session-icon");
     svg.setAttribute("aria-hidden", "true");
-    // native hover tooltip; screen readers get the visually hidden name instead
-    const title = document.createElementNS(SVG, "title");
-    title.textContent = label;
     const use = document.createElementNS(SVG, "use");
     use.setAttribute("href", `${ICONS}#${id}`);
-    svg.append(title, use);
+    svg.append(use);
     const name = document.createElement("span");
     name.className = "visually-hidden";
     name.textContent = `${label}, `;
@@ -74,6 +72,8 @@
           const li = document.createElement("li");
           const dist = s.sport === "swim" ? `${nf(0).format(s.km * 1000)} m` : fmt.km(s.km);
           li.append(...sessionIcon(s), `${fmt.date(s.date)} · ${dist} · ${fmt.duration(s.hours)}`);
+          const [, label] = sessionType(s);
+          if (label) li.title = label;
           return li;
         })
       );
