@@ -156,5 +156,5 @@ Do:
 - Do set headings and big numbers in uppercase Archivo 900 at width 62, and labels in uppercase Space Mono at 12px with 0.14em tracking.
 - Do separate content with hairlines and space, and use tabular figures for anything numeric.
 - Do give every motion a reduced-motion fallback that shows the final state immediately.
-- Do draw icons as single-colour line drawings on a 24×24 grid (`site/icons/sessions.svg`), sized and weighted by `--icon-size` and `--icon-stroke`, in the colour of the text beside them.
+- Do draw icons as single-colour line drawings on a 24×24 grid (`assets/icons/sessions.svg`), sized and weighted by `--icon-size` and `--icon-stroke`, in the colour of the text beside them.
 Full: .impeccable/design-full.md (read a section when you need its detail)

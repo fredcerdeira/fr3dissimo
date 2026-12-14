@@ -3,12 +3,12 @@
 //   fr3Theme.set("fc2")  sets <html data-theme="fc2">
 //   fr3Theme.set("fc1")  switches back to the default
 //
-// Colours and font names change with the attribute (site/css/tokens.css already has both themes).
-// This file only adds the self-hosted font stylesheet a theme needs (site/css/fonts*.css), the first time it is used.
+// Colours and font names change with the attribute (assets/css/tokens.css already has both themes).
+// This file only adds the self-hosted font stylesheet a theme needs (assets/css/fonts*.css), the first time it is used.
 // No page reload. Until the font files arrive, text shows in the fallback font for a moment.
 // Where the browser supports view transitions the whole page cross-fades to the new theme;
 // with reduced motion (or no support) the swap is instant.
-// Font lists come from site/theme-fonts.js (generated from tokens/).
+// Font lists come from assets/js/theme-fonts.js (generated from tokens/).
 (function () {
   const sources = window.FR3_THEME_FONTS || {};
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
