@@ -62,8 +62,8 @@
     "--accent": "{brand.accent}",
     "--accent-ink": "{brand.accent-ink}",
     "--accent-on-paper": "{brand.accent-on-paper}",
-    "--display": "{font.display}",
-    "--sans": "{font.sans}",
-    "--mono": "{font.mono}"
+    "--display": "{font.family.display}",
+    "--sans": "{font.family.sans}",
+    "--mono": "{font.family.mono}"
   }
 }

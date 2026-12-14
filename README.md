@@ -142,7 +142,7 @@ To use an icon:
 
 `.session-icon` in `styles.css` applies the tokens, `currentColor`, and round caps and joins. The icon is decorative, so put the sport's name next to it in a `.visually-hidden` span for screen readers. Set the same name as the `title` of the whole row so the browser's tooltip shows when hovering anywhere on it (desktop only). `site/stats-loader.js` does both.
 
-Rules for new icons: draw them on the same 24×24 grid with round line ends, keep them recognisable at 20px, never fill them, and don't use brand logos (they bring their own colours). The icons are not in Figma yet.
+Rules for new icons: draw them on the same 24×24 grid with round line ends, keep them recognisable at 20px, never fill them, and don't use brand logos (they bring their own colours). In Figma the icons are components (`icon/swim`, `icon/bike`, …) in the "Session icons" frame on the tokens page, with stroke weight bound to `icon/stroke` and colour to `color/text/primary`. Add a new icon in both places.
 
 ### Switching the theme
 
@@ -155,7 +155,6 @@ When a value changes in Figma, update the matching value in the JSON file (same 
 ### Status and open items
 
 - The tokens and the theme switch are live on `main`.
-- The icon tokens (`icon/size`, `icon/stroke`) and the session icons exist in code only. They still need adding to the Figma file.
 - fc2's palette and fonts are placeholders.
 - Figma text styles are not created yet. fc2 will need its own set once the values are final.
 - The specimen labels in Figma use Inter, because text fonts cannot be bound to the font-family variables.

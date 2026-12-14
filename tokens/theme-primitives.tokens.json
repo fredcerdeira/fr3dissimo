@@ -80,20 +80,22 @@
   },
 
   "font": {
-    "display": {
-      "$type": "fontFamily", "$css": "--font-display",
-      "$fallback": ", \"Arial Narrow\", sans-serif",
-      "$value": { "fc1": "\"Archivo\"", "fc2": "\"Oswald\"" }
-    },
-    "sans": {
-      "$type": "fontFamily", "$css": "--font-sans",
-      "$fallback": ", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
-      "$value": { "fc1": "\"Barlow\"", "fc2": "\"Inter\"" }
-    },
-    "mono": {
-      "$type": "fontFamily", "$css": "--font-mono",
-      "$fallback": ", ui-monospace, Menlo, monospace",
-      "$value": { "fc1": "\"Space Mono\"", "fc2": "\"JetBrains Mono\"" }
+    "family": {
+      "display": {
+        "$type": "fontFamily", "$css": "--font-display",
+        "$fallback": ", \"Arial Narrow\", sans-serif",
+        "$value": { "fc1": "\"Archivo\"", "fc2": "\"Oswald\"" }
+      },
+      "sans": {
+        "$type": "fontFamily", "$css": "--font-sans",
+        "$fallback": ", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "$value": { "fc1": "\"Barlow\"", "fc2": "\"Inter\"" }
+      },
+      "mono": {
+        "$type": "fontFamily", "$css": "--font-mono",
+        "$fallback": ", ui-monospace, Menlo, monospace",
+        "$value": { "fc1": "\"Space Mono\"", "fc2": "\"JetBrains Mono\"" }
+      }
     }
   }
 }
