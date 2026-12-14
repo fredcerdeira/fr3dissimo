@@ -140,7 +140,7 @@ To use an icon:
 <svg class="session-icon" aria-hidden="true"><use href="site/icons/sessions.svg#bike-indoor"/></svg>
 ```
 
-`.session-icon` in `styles.css` applies the tokens, `currentColor`, and round caps and joins. The icon is decorative, so put the sport's name next to it in a `.visually-hidden` span for screen readers (`site/stats-loader.js` does this).
+`.session-icon` in `styles.css` applies the tokens, `currentColor`, and round caps and joins. The icon is decorative, so put the sport's name next to it in a `.visually-hidden` span for screen readers. Add the same name as a `<title>` inside the `<svg>` to get the browser's tooltip on hover (desktop only). `site/stats-loader.js` does both.
 
 Rules for new icons: draw them on the same 24×24 grid with round line ends, keep them recognisable at 20px, never fill them, and don't use brand logos (they bring their own colours). The icons are not in Figma yet.
 

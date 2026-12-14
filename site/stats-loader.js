@@ -34,9 +34,12 @@
     const svg = document.createElementNS(SVG, "svg");
     svg.setAttribute("class", "session-icon");
     svg.setAttribute("aria-hidden", "true");
+    // native hover tooltip; screen readers get the visually hidden name instead
+    const title = document.createElementNS(SVG, "title");
+    title.textContent = label;
     const use = document.createElementNS(SVG, "use");
     use.setAttribute("href", `${ICONS}#${id}`);
-    svg.append(use);
+    svg.append(title, use);
     const name = document.createElement("span");
     name.className = "visually-hidden";
     name.textContent = `${label}, `;
