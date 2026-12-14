@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T07:04:14.286Z",
+  "updatedAt": "2026-12-14T18:10:00.813Z",
   "year": 2026,
   "ytd": {
     "swim": {
@@ -152,18 +152,21 @@
     {
       "date": "2026-12-11",
       "sport": "run",
+      "indoor": true,
       "km": 11.1,
       "hours": 0.83
     },
     {
       "date": "2026-12-11",
       "sport": "bike",
+      "indoor": true,
       "km": 41.5,
       "hours": 1.5
     },
     {
       "date": "2026-12-10",
       "sport": "bike",
+      "indoor": true,
       "km": 39.4,
       "hours": 1.43
     }
