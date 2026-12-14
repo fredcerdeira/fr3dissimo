@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Session icons. 24×24 line drawings with no fill or stroke of their own:
+       the <svg class="session-icon"> that uses them sets colour and weight (see README, Icons). -->
+  <symbol id="swim" viewBox="0 0 24 24">
+    <circle cx="17" cy="6" r="2"/>
+    <path d="M4 12.5 9 9l3.5 2.5L16 10"/>
+    <path d="M2 16.5c1.7 0 2.3-1.2 4-1.2s2.3 1.2 4 1.2 2.3-1.2 4-1.2 2.3 1.2 4 1.2 2.3-1.2 4-1.2"/>
+    <path d="M2 20.5c1.7 0 2.3-1.2 4-1.2s2.3 1.2 4 1.2 2.3-1.2 4-1.2 2.3 1.2 4 1.2 2.3-1.2 4-1.2"/>
+  </symbol>
+  <symbol id="bike" viewBox="0 0 24 24">
+    <circle cx="18.5" cy="17.5" r="3.5"/>
+    <circle cx="5.5" cy="17.5" r="3.5"/>
+    <circle cx="15" cy="5" r="1"/>
+    <path d="M12 17.5V14l-3-3 4-3 2 3h2"/>
+  </symbol>
+  <!-- bike on a trainer: stand under the rear wheel, riser under the front -->
+  <symbol id="bike-indoor" viewBox="0 0 24 24">
+    <circle cx="18.5" cy="14" r="3.5"/>
+    <circle cx="5.5" cy="14" r="3.5"/>
+    <circle cx="15" cy="2.5" r="1"/>
+    <path d="M12 14v-3.5l-3-3 4-2.5 2 2.5h2"/>
+    <path d="M2.5 21.5 5.5 14l3 7.5"/>
+    <path d="M15.5 19.5h6"/>
+  </symbol>
+  <symbol id="run" viewBox="0 0 24 24">
+    <circle cx="14" cy="4.5" r="2"/>
+    <path d="M12.5 8 10 14l3.5 3-1.5 4.5"/>
+    <path d="M10 14l-3 3.5H4"/>
+    <path d="M12 9.5l3 2.5h3.5"/>
+    <path d="M12 9.5 8.5 10.5 6.5 13"/>
+  </symbol>
+  <!-- runner on a treadmill -->
+  <symbol id="run-indoor" viewBox="0 0 24 24">
+    <rect x="2" y="17.5" width="15" height="3" rx="1.5"/>
+    <path d="M15.5 17.5 19 7"/>
+    <path d="M17.5 7h4"/>
+    <circle cx="9" cy="3.5" r="1.6"/>
+    <path d="M8.5 6 7.5 10.5l2.5 2-1 4"/>
+    <path d="M7.5 10.5 5.5 13H3.5"/>
+    <path d="M8.3 7l2.5 2h2"/>
+    <path d="M8.3 7 6 8l-1 2"/>
+  </symbol>
+  <symbol id="race" viewBox="0 0 24 24">
+    <path d="M5 21V3.5"/>
+    <path d="M5 4h12l-2.5 4 2.5 4H5"/>
+  </symbol>
+</svg>

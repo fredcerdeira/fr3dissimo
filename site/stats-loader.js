@@ -7,7 +7,7 @@
 //   <span data-stat="typicalWeek.hours" data-format="hours"></span> → 9.5 h
 //   <span data-stat="updatedAt" data-format="date"></span>          → 20 Nov 2026
 // Lists:
-//   <ul data-stat-recent></ul>     → last sessions
+//   <ul data-stat-recent></ul>     → last sessions, each with a session icon from site/icons/sessions.svg
 //   <div data-stat-weekly></div>   → 12-week bar chart (hours per week)
 //
 // Include with: <script src="site/stats-loader.js" defer data-src="data/stats.json"></script>
@@ -16,7 +16,32 @@
   const script = document.currentScript;
   const SRC = (script && script.dataset.src) || "data/stats.json";
   const LOCALE = "en-GB";
+  const ICONS = (script && script.dataset.icons) || "site/icons/sessions.svg";
   const SPORT = { swim: "Swim", bike: "Bike", run: "Run", multisport: "Race" };
+  // icon id in the sprite and the name screen readers hear in its place
+  const SESSION = {
+    swim: ["swim", "Swim"],
+    bike: ["bike", "Bike"],
+    "bike-indoor": ["bike-indoor", "Indoor bike"],
+    run: ["run", "Run"],
+    "run-indoor": ["run-indoor", "Indoor run"],
+    multisport: ["race", "Race"],
+  };
+  const SVG = "http://www.w3.org/2000/svg";
+  function sessionIcon(s) {
+    const [id, label] = SESSION[s.indoor ? `${s.sport}-indoor` : s.sport] || SESSION[s.sport] || [];
+    if (!id) return [`${SPORT[s.sport] || s.sport} · `];
+    const svg = document.createElementNS(SVG, "svg");
+    svg.setAttribute("class", "session-icon");
+    svg.setAttribute("aria-hidden", "true");
+    const use = document.createElementNS(SVG, "use");
+    use.setAttribute("href", `${ICONS}#${id}`);
+    svg.append(use);
+    const name = document.createElement("span");
+    name.className = "visually-hidden";
+    name.textContent = `${label}, `;
+    return [svg, name];
+  }
 
   const nf = (d) => new Intl.NumberFormat(LOCALE, { maximumFractionDigits: d });
   const fmt = {
@@ -45,7 +70,7 @@
         ...stats.recent.map((s) => {
           const li = document.createElement("li");
           const dist = s.sport === "swim" ? `${nf(0).format(s.km * 1000)} m` : fmt.km(s.km);
-          li.textContent = `${fmt.date(s.date)} · ${SPORT[s.sport] || s.sport} · ${dist} · ${fmt.duration(s.hours)}`;
+          li.append(...sessionIcon(s), `${fmt.date(s.date)} · ${dist} · ${fmt.duration(s.hours)}`);
           return li;
         })
       );

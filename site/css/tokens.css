@@ -55,6 +55,8 @@
   --radius-none: 0px;
   --radius-flag: 2px;
   --radius-pill: 999px;
+  --icon-size: 20px;
+  --icon-stroke: 1.75;
 }
 
 .paper {

@@ -38,6 +38,13 @@ export function sportOf(typeKey = "") {
   return "other";
 }
 
+// Indoor sessions: indoor_cycling, virtual_ride (ROUVY, Zwift), treadmill_running,
+// indoor_running, virtual_run (Zwift Run). Pool swims are not counted as indoor.
+export function isIndoor(typeKey = "") {
+  const k = typeKey.toLowerCase();
+  return !k.includes("swim") && (k.includes("indoor") || k.includes("virtual") || k.includes("treadmill"));
+}
+
 // ---------- API ----------
 // Garmin's personal API sometimes answers 500/504 (Cloudflare) for a few minutes.
 // Every request goes through request(): it waits and tries again on network errors,
@@ -196,6 +203,7 @@ export function buildStats(activities, now = new Date()) {
       start: a.startTimeLocal || a.startTimeGMT || localDate(a) || "",
       sport: sportOf(a.activityType?.typeKey),
       trail: (a.activityType?.typeKey || "").toLowerCase().includes("trail"),
+      indoor: isIndoor(a.activityType?.typeKey),
       name: a.activityName || "",
       km: (Number(a.distance) || 0) / 1000,
       hours: (Number(a.movingDuration) || Number(a.duration) || 0) / 3600,
@@ -257,7 +265,10 @@ export function buildStats(activities, now = new Date()) {
     .filter((a) => ["swim", "bike", "run", "multisport"].includes(a.sport))
     .filter((a) => a.hours >= 10 / 60) // skip warm-ups, transitions and other short bits
     .slice(0, RECENT)
-    .map((a) => ({ date: a.date, sport: a.sport, km: round(a.km, a.sport === "swim" ? 2 : 1), hours: round(a.hours, 2) }));
+    .map((a) => ({
+      date: a.date, sport: a.sport, ...(a.indoor && { indoor: true }),
+      km: round(a.km, a.sport === "swim" ? 2 : 1), hours: round(a.hours, 2),
+    }));
 
   const fix = (t) => ({ count: t.count, km: round(t.km), hours: round(t.hours) });
   return {
