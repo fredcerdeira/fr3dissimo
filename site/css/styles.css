@@ -275,7 +275,8 @@ body { overflow-x:clip; }
 .tile.wide { grid-column:span 2; }
 .weekly { color:var(--accent); flex:1; min-height:120px; }
 .recent { margin:0; padding:0; list-style:none; font:400 14px/1.5 var(--mono); }
-.recent li { padding:10px 0; border-bottom:1px solid var(--line); }
+.recent li { display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid var(--line); }
+.session-icon { width:var(--icon-size); height:var(--icon-size); flex:none; fill:none; stroke:currentColor; stroke-width:var(--icon-stroke); stroke-linecap:round; stroke-linejoin:round; }
 .recent .stats-error { display:flex; align-items:center; flex-wrap:wrap; gap:12px; color:var(--muted); }
 
 /* trail */

@@ -14,5 +14,10 @@
     "none": { "$type": "dimension", "$unit": "px", "$css": "--radius-none", "$value": { "Value": 0 } },
     "flag": { "$type": "dimension", "$unit": "px", "$css": "--radius-flag", "$value": { "Value": 2 } },
     "pill": { "$type": "dimension", "$unit": "px", "$css": "--radius-pill", "$value": { "Value": 999 } }
+  },
+
+  "icon": {
+    "size": { "$type": "dimension", "$unit": "px", "$css": "--icon-size", "$value": { "Value": 20 } },
+    "stroke": { "$type": "number", "$css": "--icon-stroke", "$value": { "Value": 1.75 } }
   }
 }

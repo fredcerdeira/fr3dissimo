@@ -21,7 +21,8 @@ Then open http://127.0.0.1:8765. Use a server rather than opening the file direc
 | `index.html` | All the page content |
 | `404.html` | The "Wrong turn." page |
 | `site/css/styles.css` | All the styling |
-| `tokens/*.tokens.json` | Design tokens: colours, fonts, spacing and the two themes (source of truth) |
+| `tokens/*.tokens.json` | Design tokens: colours, fonts, spacing, icon size and the two themes (source of truth) |
+| `site/icons/sessions.svg` | Session icons (swim, bike, run, indoor, race) used by the Latest sessions list |
 | `site/css/tokens.css` | Generated from `tokens/`. Do not edit by hand |
 | `scripts/build-tokens.mjs` | Builds `tokens.css` and `theme-fonts.js` from `tokens/` |
 | `site/theme.js` | Theme switch: sets the theme and loads its fonts |
@@ -78,7 +79,7 @@ A page is one theme plus one surface. The four looks are the four combinations, 
 |---|---|---|---|
 | Theme Primitives | fc1, fc2 | 17 | Raw brand values for each theme, including `photo/tint` and the font families |
 | Surface | Asphalt, Paper | 8 | Semantic roles that point at Theme Primitives (`color/bg/canvas`, `color/text/muted`, and so on) |
-| Shared Scale | Value | 6 | Spacing and radius, the same in every theme |
+| Shared Scale | Value | 8 | Spacing, radius and icon size and stroke, the same in every theme |
 
 Surface roles are aliases, so switching a theme changes every role without touching any frame.
 
@@ -86,7 +87,7 @@ Surface roles are aliases, so switching a theme changes every role without touch
 
 - `theme-primitives.tokens.json`: the values for each theme, and `$fonts`, the self-hosted font stylesheet for each theme.
 - `surface.tokens.json`: the roles for each surface, plus `$legacy`, the names `styles.css` still uses.
-- `shared.tokens.json`: spacing and radius.
+- `shared.tokens.json`: spacing, radius, and icon size and stroke.
 
 Run the build after any change:
 
@@ -115,6 +116,34 @@ If a font family name changes, update `--font-*` in `tokens/theme-primitives.tok
 - The top and bottom edge glow, the hero scrim and the stats strip (they mix the accent or background colour).
 - The photo tint: `photo/tint` is transparent in fc1 and navy at 85% in fc2. It is laid over the grey photos with blend mode Color. On gallery hover it fades out, so photos still turn to full colour.
 
+### Icons
+
+The session icons in the Training section's Latest sessions list come from one SVG sprite, `site/icons/sessions.svg`. Each icon is a `<symbol>` drawn on a 24×24 grid as lines only: no fill, no colour and no stroke width of its own. The element that uses it sets all three, so an icon always takes the colour of the text next to it and follows the theme.
+
+| Token | CSS variable | Value | Use |
+|---|---|---|---|
+| `icon/size` | `--icon-size` | 20px | Width and height of a session icon |
+| `icon/stroke` | `--icon-stroke` | 1.75 | Line weight, in 24×24 grid units |
+
+| Symbol | Shown for (Garmin activity type) |
+|---|---|
+| `swim` | Pool and open-water swims |
+| `bike` | Road, gravel and other outdoor rides |
+| `bike-indoor` | Bike on a trainer: `indoor_cycling`, `virtual_ride` (ROUVY, Zwift) |
+| `run` | Road and trail runs |
+| `run-indoor` | Runner on a treadmill: `treadmill_running`, `indoor_running`, `virtual_run` (Zwift Run) |
+| `race` | Multisport races |
+
+To use an icon:
+
+```html
+<svg class="session-icon" aria-hidden="true"><use href="site/icons/sessions.svg#bike-indoor"/></svg>
+```
+
+`.session-icon` in `styles.css` applies the tokens, `currentColor`, and round caps and joins. The icon is decorative, so put the sport's name next to it in a `.visually-hidden` span for screen readers (`site/stats-loader.js` does this).
+
+Rules for new icons: draw them on the same 24×24 grid with round line ends, keep them recognisable at 20px, never fill them, and don't use brand logos (they bring their own colours). The icons are not in Figma yet.
+
 ### Switching the theme
 
 Use the **Style** dropdown at the bottom right of the footer. It calls `fr3Theme.set("fc2")` (or `"fc1"`) from `site/theme.js`, which sets `data-theme` on `<html>` and loads the theme's font stylesheet (`site/css/fonts-fc2.css`) the first time. In browsers with view transitions the page cross-fades to the new theme (instant with reduced motion). The first switch to fc2 can flash fallback text while the fonts load. The choice is not saved, so a reload returns to fc1.
@@ -126,13 +155,14 @@ When a value changes in Figma, update the matching value in the JSON file (same 
 ### Status and open items
 
 - The tokens and the theme switch are live on `main`.
+- The icon tokens (`icon/size`, `icon/stroke`) and the session icons exist in code only. They still need adding to the Figma file.
 - fc2's palette and fonts are placeholders.
 - Figma text styles are not created yet. fc2 will need its own set once the values are final.
 - The specimen labels in Figma use Inter, because text fonts cannot be bound to the font-family variables.
 
 ## Garmin data
 
-`.github/workflows/garmin-sync.yml` runs every day at 05:17 UTC (or from the Actions tab). It calls `scripts/garmin-sync.mjs`, which uses the Garmin Personal API to write `data/stats.json` and commits it if anything changed. Only totals and basic session info are written: no GPS, start times or heart rate.
+`.github/workflows/garmin-sync.yml` runs every day at 05:17 UTC (or from the Actions tab). It calls `scripts/garmin-sync.mjs`, which uses the Garmin Personal API to write `data/stats.json` and commits it if anything changed. Only totals and basic session info are written: no GPS, start times or heart rate. Each recent session has its date, sport, distance and duration, plus `"indoor": true` for trainer, ROUVY, Zwift and treadmill sessions, which picks the indoor icon on the site.
 
 It needs one repository secret, `GARMIN_API_KEY`. To test without the API:
 
