@@ -71,7 +71,7 @@
 }
 
 :root {
-  /* Legacy names for site/css/styles.css */
+  /* Legacy names for assets/css/styles.css */
   --bg: var(--neutral-night);
   --bg2: var(--neutral-raised);
   --bg3: var(--neutral-deep);

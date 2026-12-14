@@ -1,15 +1,15 @@
 #!/usr/bin/env node
-// Generates site/css/tokens.css from tokens/*.tokens.json.
+// Generates assets/css/tokens.css from tokens/*.tokens.json.
 //
 // Zero dependencies (Node 20+). Usage:
-//   node scripts/build-tokens.mjs          write site/css/tokens.css
+//   node scripts/build-tokens.mjs          write assets/css/tokens.css
 //   node scripts/build-tokens.mjs --check  fail if the committed file is out of date
 //
 // Output order:
 //   1. Theme primitives, one block per theme. The first theme (fc1) is also the default (:root).
 //   2. Surface roles: Asphalt on :root, Paper on .paper.
 //   3. Shared scale on :root.
-//   4. Legacy names used by site/css/styles.css, on :root.
+//   4. Legacy names used by assets/css/styles.css, on :root.
 
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -21,8 +21,8 @@ const SOURCES = {
   surface: 'tokens/surface.tokens.json',
   shared: 'tokens/shared.tokens.json',
 };
-const OUT = 'site/css/tokens.css';
-const FONTS_OUT = 'site/theme-fonts.js';
+const OUT = 'assets/css/tokens.css';
+const FONTS_OUT = 'assets/js/theme-fonts.js';
 
 class BuildError extends Error {}
 
@@ -60,7 +60,7 @@ function block(selector, lines) {
   return [`${selector} {`, ...lines.map((l) => `  ${l}`), '}', ''];
 }
 
-// Font stylesheets per theme, read by site/theme.js when the theme changes.
+// Font stylesheets per theme, read by assets/js/theme.js when the theme changes.
 function buildFontsJs(primitives) {
   const fonts = primitives.$fonts ?? {};
   const map = {};
@@ -117,11 +117,11 @@ function buildCss({ primitives, surface, shared }) {
     out.push(...block(selector, lines));
   }
 
-  // 4. Legacy names used by site/css/styles.css. Fixed values, so today's stylesheet renders the same.
+  // 4. Legacy names used by assets/css/styles.css. Fixed values, so today's stylesheet renders the same.
   const legacy = Object.entries(surface.$legacy ?? {})
     .filter(([name]) => name.startsWith('--'))
     .map(([name, ref]) => `${name}: ${resolveRef(ref, index, `$legacy ${name}`)};`);
-  out.push(...block(':root', ['/* Legacy names for site/css/styles.css */', ...legacy]));
+  out.push(...block(':root', ['/* Legacy names for assets/css/styles.css */', ...legacy]));
 
   return out.join('\n');
 }

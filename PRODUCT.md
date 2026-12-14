@@ -30,8 +30,8 @@ A record you can check. It pairs a former elite ultra-trail and skyrunning athle
 ## Operating Context
 
 - Hosted on GitHub Pages at https://fredcerdeira.github.io/fr3dissimo/.
-- The `.github/workflows/garmin-sync.yml` GitHub Action runs `scripts/garmin-sync.mjs` daily and writes `data/stats.json`. `site/stats-loader.js` renders it into `data-stat` hooks in the page.
-- Race results live in `data/results.json`, rendered by `site/results.js` with discipline filters (triathlon, trail, road, cycling).
+- The `.github/workflows/garmin-sync.yml` GitHub Action runs `scripts/garmin-sync.mjs` daily and writes `data/stats.json`. `assets/js/stats-loader.js` renders it into `data-stat` hooks in the page.
+- Race results live in `data/results.json`, rendered by `assets/js/results.js` with discipline filters (triathlon, trail, road, cycling).
 - Visitors mostly arrive from links on Instagram, Strava, and partner or race contexts. Contact goes by email, Instagram, or Strava.
 
 ## Capabilities and Constraints
@@ -52,8 +52,8 @@ A record you can check. It pairs a former elite ultra-trail and skyrunning athle
 - Personal records: 10 km treadmill 31:46, half marathon 1:14:37, marathon 2:38:54, middle distance 4:24:00, IRONMAN 9:01:19.
 - Race history in `data/results.json`.
 - Trail highlights: UTMB 2018, Andorra Ultra Trail 2019, UTMB-TDS 2021.
-- Real race and training photos in `img/` (Challenge Roth, IRONMAN Barcelona, TDS, cyclocross, gravel, trail).
-- Partners: Precision Fuel & Hydration (ambassador since 2023), ROUVY (affiliate), Darefore (beta tester). Logos are in the page and in `img/partners/`.
+- Real race and training photos in `assets/img/` (Challenge Roth, IRONMAN Barcelona, TDS, cyclocross, gravel, trail).
+- Partners: Precision Fuel & Hydration (ambassador since 2023), ROUVY (affiliate), Darefore (beta tester). Logos are in the page and in `assets/img/partners/`.
 - Not on hand: testimonials, press coverage, audience or reach figures, and sponsorship rates. Do not invent any of them.
 - Imagery must be Fred's own real photos. No stock or AI-generated images.
 

@@ -48,7 +48,7 @@
   },
 
   "$legacy": {
-    "$note": "Names used by site/css/styles.css today. Fixed (not surface-dependent), so the current stylesheet keeps its exact look.",
+    "$note": "Names used by assets/css/styles.css today. Fixed (not surface-dependent), so the current stylesheet keeps its exact look.",
     "--bg": "{neutral.night}",
     "--bg2": "{neutral.raised}",
     "--bg3": "{neutral.deep}",

@@ -7,16 +7,16 @@
 //   <span data-stat="typicalWeek.hours" data-format="hours"></span> → 9.5 h
 //   <span data-stat="updatedAt" data-format="date"></span>          → 20 Nov 2026
 // Lists:
-//   <ul data-stat-recent></ul>     → last sessions, each with a session icon from site/icons/sessions.svg
+//   <ul data-stat-recent></ul>     → last sessions, each with a session icon from assets/icons/sessions.svg
 //   <div data-stat-weekly></div>   → 12-week bar chart (hours per week)
 //
-// Include with: <script src="site/stats-loader.js" defer data-src="data/stats.json"></script>
+// Include with: <script src="assets/js/stats-loader.js" defer data-src="data/stats.json"></script>
 
 (function () {
   const script = document.currentScript;
   const SRC = (script && script.dataset.src) || "data/stats.json";
   const LOCALE = "en-GB";
-  const ICONS = (script && script.dataset.icons) || "site/icons/sessions.svg";
+  const ICONS = (script && script.dataset.icons) || "assets/icons/sessions.svg";
   const SPORT = { swim: "Swim", bike: "Bike", run: "Run", multisport: "Race" };
   // icon id in the sprite and the name screen readers hear in its place
   const SESSION = {
