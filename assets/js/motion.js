@@ -203,7 +203,7 @@
 
     // measure everything first, then write, so the browser lays out once per frame
     const moves = parallax.map((img) => {
-      const box = img.parentElement.getBoundingClientRect();
+      const box = (img.closest("picture") || img).parentElement.getBoundingClientRect();
       if (box.bottom < -200 || box.top > vh + 200) return null;
       const f = parseFloat(img.dataset.parallax) || 0;
       const d = box.top + box.height / 2 - vh / 2;
