@@ -49,7 +49,7 @@ export function isIndoor(typeKey = "") {
 // Garmin's personal API sometimes answers 500/504 (Cloudflare) for a few minutes.
 // Every request goes through request(): it waits and tries again on network errors,
 // timeouts, 408, 429 and 5xx. Other 4xx (wrong key, wrong URL) fail straight away.
-const RETRY_WAITS_S = [5, 15, 45];   // wait before attempts 2, 3 and 4
+const RETRY_WAITS_S = [10, 30, 60, 120, 240];   // wait before attempts 2 to 6 (about 7.5 min in total)
 const TIMEOUT_MS = 30_000;
 
 const isRetryable = (status) => status === 408 || status === 429 || status >= 500;
