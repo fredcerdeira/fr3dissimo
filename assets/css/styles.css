@@ -8,6 +8,7 @@
 html { scroll-behavior:smooth; scroll-padding-top:72px; }
 body { margin:0; background:var(--bg); color:var(--ink); font:400 17px/1.6 var(--sans); -webkit-font-smoothing:antialiased; }
 img { max-width:100%; display:block; }
+picture { display:contents; } /* only picks the AVIF or JPEG file; the <img> inside lays out as if the wrapper weren't there */
 a { color:inherit; text-underline-offset:.2em; }
 ::selection { background:var(--accent); color:var(--accent-ink); }
 html { scrollbar-color:var(--bg3) var(--bg); }

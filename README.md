@@ -36,7 +36,8 @@ The pages and hosting files sit at the root. Everything the browser loads is in 
 | `assets/js/*.js` | Motion, the results list and the stats loader |
 | `data/results.json` | Race results, edited by hand |
 | `data/stats.json` | Training numbers, written by the Garmin sync only |
-| `assets/img/` | Photos, and all partner logos in `assets/img/partners/` (PNG, SVG sources and the sprite) |
+| `assets/img/` | Photos (JPEG plus a generated AVIF of each), and all partner logos in `assets/img/partners/` (PNG, SVG sources and the sprite) |
+| `scripts/build-photos.py` | Builds the `.avif` copy of each photo |
 | `assets/icons/` | Favicon, app icons and the session icon sprite |
 | `PRODUCT.md`, `DESIGN.md` | Who the site is for, and the design system it follows |
 
@@ -58,6 +59,33 @@ Add an entry to `data/results.json`. Order doesn't matter, because the list is s
 ```
 
 `type` is one of `triathlon`, `trail`, `road` or `cycling` and drives the filters. The flag comes from the last part of `location`; set `"country": "pt"` to override it.
+
+## Photos
+
+Every photo in `assets/img/` is a JPEG with an AVIF copy next to it (`hero-run.jpg` and `hero-run.avif`). The AVIF is about 60% smaller at the same visible quality, so browsers that support it (all current ones) download that, and older ones (Safari before 16.4) fall back to the JPEG. Most photos also have an 800 px version (`hero-run-800.jpg`) for small screens.
+
+In `index.html` each photo is a `<picture>`: an AVIF `<source>` first, then the usual `<img>` with the JPEG. Both list the same sizes in the same order:
+
+```html
+<picture><source type="image/avif" srcset="assets/img/hero-run-800.avif 800w, assets/img/hero-run.avif 1200w" sizes="(max-width: 960px) 100vw, 560px"><img class="full" src="assets/img/hero-run.jpg" srcset="assets/img/hero-run-800.jpg 800w, assets/img/hero-run.jpg 1200w" sizes="(max-width: 960px) 100vw, 560px" alt="…" loading="lazy"></picture>
+```
+
+Classes, `alt`, `loading` and `data-parallax` stay on the `<img>`. `picture { display:contents }` in `styles.css` keeps the wrapper out of the layout, so the `<img>` sizes and crops exactly as it would on its own.
+
+### Adding or changing a photo
+
+1. Save the JPEG (and its `-800` version) in `assets/img/`.
+2. Build the AVIF copies:
+
+   ```sh
+   pip install pillow                       # Pillow 11.2 or later
+   python3 scripts/build-photos.py          # writes the missing or outdated .avif files
+   python3 scripts/build-photos.py --check  # fails if a photo has no .avif
+   ```
+
+3. Add the `<picture>` to `index.html` as above.
+
+`og.jpg` (the link preview image) and `404.html`'s photo stay JPEG only.
 
 ## Partner logos
 
