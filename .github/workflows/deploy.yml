@@ -29,10 +29,14 @@ jobs:
         with:
           ref: main
 
+      - name: Build the partner logo sprite
+        run: node scripts/build-partner-sprite.mjs
+
       - name: Collect the public files
         run: |
           mkdir _site
           cp -R index.html 404.html favicon.ico site.webmanifest CNAME robots.txt sitemap.xml google*.html assets data _site/
+          find _site/assets/img/partners -name '*.svg' ! -name sprite.svg -delete   # logo sources; the site only loads the sprite
 
       # GitHub Pages caches every file for 10 minutes and the header can't be changed,
       # so each CSS/JS link gets ?v=<content hash>: a changed file is a new URL.
@@ -44,7 +48,7 @@ jobs:
           grep -q "data-version>v" _site/index.html
           echo "$ver"
 
-      - name: Stamp CSS and JS links with a version
+      - name: Stamp CSS, JS and SVG sprite links with a version
         run: |
           cd _site
           for page in index.html 404.html; do
@@ -52,6 +56,12 @@ jobs:
               v=$(sha256sum "${f#/}" | cut -c1-8)
               sed -i "s#\"$f\"#\"$f?v=$v\"#g" "$page"
               echo "$page: $f?v=$v"
+            done
+            # sprite links end in #symbol-id, so the version goes before the #
+            for f in $(grep -oE 'href="/?assets/[^"?#]+\.svg#' "$page" | sed -E 's/^href="([^"#]+)#$/\1/' | sort -u); do
+              v=$(sha256sum "${f#/}" | cut -c1-8)
+              sed -i "s|\"$f#|\"$f?v=$v#|g" "$page"
+              echo "$page: $f?v=$v#…"
             done
           done
 

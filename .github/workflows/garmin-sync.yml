@@ -8,7 +8,7 @@ on:
   push:                     # also re-run when the sync code changes
     branches: [main]
     paths:
-      - "scripts/**"
+      - "scripts/garmin-sync.mjs"
       - ".github/workflows/garmin-sync.yml"
 
 permissions:
