@@ -145,9 +145,10 @@ Do not edit the generated files by hand.
 
 ### Fonts
 
-The fonts are served from the site itself, not from Google Fonts, because Instagram's and Facebook's in-app browsers often failed to apply Google Fonts. `scripts/build-fonts.py` builds them from the OFL files in [google/fonts](https://github.com/google/fonts): Latin subset, WOFF, one file per weight (Archivo is fixed at width 62, weight 900). To change a font or add a weight, edit the `FONTS` list in the script and run it:
+The fonts are served from the site itself, not from Google Fonts, because Instagram's and Facebook's in-app browsers often failed to apply Google Fonts. `scripts/build-fonts.py` builds them from the OFL files in [google/fonts](https://github.com/google/fonts): Latin subset, WOFF2, one file per weight (Archivo is fixed at width 62, weight 900). To change a font or add a weight, edit the `FONTS` list in the script and run it:
 
 ```sh
+pip install fonttools brotli   # brotli is required: it is what makes WOFF2 (about 25% smaller than WOFF)
 git clone --depth=1 --filter=blob:none --sparse https://github.com/google/fonts.git /tmp/gf
 git -C /tmp/gf sparse-checkout set ofl/archivo ofl/barlow ofl/spacemono ofl/inter ofl/jetbrainsmono ofl/oswald
 python3 scripts/build-fonts.py /tmp/gf   # writes assets/fonts/, assets/css/fonts.css and fonts-fc2.css
