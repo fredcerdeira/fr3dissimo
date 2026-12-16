@@ -25,6 +25,9 @@ The pages and hosting files sit at the root. Everything the browser loads is in 
 | `assets/css/styles.css` | All the styling |
 | `tokens/*.tokens.json` | Design tokens: colours, fonts, spacing, icon size and the two themes (source of truth) |
 | `assets/icons/sessions.svg` | Session icons (swim, bike, run, indoor, race) used by the Latest sessions list |
+| `assets/img/partners/*.svg` | Partner logo sources, one file per brand. Not published |
+| `assets/img/partners/sprite.svg` | Partner logo sprite, generated from the sources. Do not edit by hand |
+| `scripts/build-partner-sprite.mjs` | Builds `sprite.svg` from the SVG logos in `assets/img/partners/` |
 | `assets/css/tokens.css` | Generated from `tokens/`. Do not edit by hand |
 | `scripts/build-tokens.mjs` | Builds `tokens.css` and `theme-fonts.js` from `tokens/` |
 | `assets/js/theme.js` | Theme switch: sets the theme and loads its fonts |
@@ -33,7 +36,7 @@ The pages and hosting files sit at the root. Everything the browser loads is in 
 | `assets/js/*.js` | Motion, the results list and the stats loader |
 | `data/results.json` | Race results, edited by hand |
 | `data/stats.json` | Training numbers, written by the Garmin sync only |
-| `assets/img/` | Photos and partner logos |
+| `assets/img/` | Photos, and all partner logos in `assets/img/partners/` (PNG, SVG sources and the sprite) |
 | `assets/icons/` | Favicon, app icons and the session icon sprite |
 | `PRODUCT.md`, `DESIGN.md` | Who the site is for, and the design system it follows |
 
@@ -55,6 +58,45 @@ Add an entry to `data/results.json`. Order doesn't matter, because the list is s
 ```
 
 `type` is one of `triathlon`, `trail`, `road` or `cycling` and drives the filters. The flag comes from the last part of `location`; set `"country": "pt"` to override it.
+
+## Partner logos
+
+All partner logos live in `assets/img/partners/`. The SVG ones are shown from one sprite, `assets/img/partners/sprite.svg`, rather than being pasted into `index.html`. Each logo is a `<symbol id="logo-<name>">`. The page loads the sprite once and the browser caches it, which keeps `index.html` small.
+
+The sprite is generated from the other SVG files in the same folder, one per brand. Never edit `sprite.svg` by hand. The deploy publishes the sprite and the PNGs, not the SVG sources.
+
+### Adding a logo
+
+1. Save the brand's SVG as `assets/img/partners/<name>.svg`, with the name in lowercase letters, digits and hyphens (`delta-speed.svg`). The name becomes the symbol id: `logo-delta-speed`. Don't name a logo `sprite.svg`.
+2. Build the sprite:
+
+   ```sh
+   node scripts/build-partner-sprite.mjs          # writes assets/img/partners/sprite.svg and prints the markup for each logo
+   node scripts/build-partner-sprite.mjs --check  # fails if sprite.svg is out of date
+   ```
+
+3. Paste the printed markup into the partner's card in `index.html`, then set `height` and `aria-label`:
+
+   ```html
+   <svg viewBox="0 0 393.85 150.67" width="100%" height="72" role="img" aria-label="Delta Speed"><use href="assets/img/partners/sprite.svg#logo-delta-speed"/></svg>
+   ```
+
+   The `viewBox` always starts at `0 0` and uses the logo's width and height, so the logo keeps its proportions. Copy the printed one rather than the source file's, which can start elsewhere (ROUVY's is `54 52 800 115`).
+
+4. Check it locally (see Run it locally) on the light card and on the dark hover state.
+
+The card itself (label, link, offer drawer) is written by hand in `index.html`, like the existing ones. The deploy also builds the sprite, so a logo still goes live if you forget step 2, but run it anyway to see the markup and preview the page.
+
+### What the script does to a logo
+
+So that every logo takes the colour of its card (dark on the light card, light on hover and in the drawers) and follows the theme:
+
+- Black fills and strokes (`#000`, `#000000`, `black`) become `currentColor`, and a logo with no fill of its own gets `fill="currentColor"`.
+- Other colours are kept, for brand accents like ROUVY's yellow `#FCCD00`. The script lists them when it runs. Near-black greys exported by design tools (`#231f20`, `#1d1d1b`) are kept too, so change them to `#000` in the source if they should follow the theme.
+- Anything inside a `<mask>` is left alone, because there black and white mean hide and show (Delta Speed cuts its lettering out with one).
+- Ids that the logo references (masks, gradients) get the file name as a prefix so logos can't clash. Unused ids, classes, comments, `<title>` and editor attributes are removed.
+
+A file with a `<style>` block is refused: export it with presentation attributes instead (Illustrator: Styling → Presentation Attributes). Raster logos (PNG) sit in the same folder and are shown with `<img>`, like Darefore and Prozis.
 
 ## Design tokens
 
@@ -178,7 +220,7 @@ Don't edit `data/stats.json` by hand. Every training number on the site should b
 
 ## Deploy
 
-`.github/workflows/deploy.yml` publishes to GitHub Pages on every push to `main` and after every Garmin sync. It copies the site into `_site` and stamps the CSS and JS links with the commit ID, so visitors never get a stale cached version.
+`.github/workflows/deploy.yml` publishes to GitHub Pages on every push to `main` and after every Garmin sync. It builds the partner logo sprite, copies the site into `_site` without the SVG logo sources (everything in `assets/img/partners/` except `sprite.svg` and the PNGs), and adds `?v=<content hash>` to the CSS, JS and sprite links, so visitors never get a stale cached version.
 
 ---
 
