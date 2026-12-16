@@ -9,7 +9,7 @@ Source: the OFL font files in https://github.com/google/fonts
     git -C /tmp/gf sparse-checkout set ofl/archivo ofl/barlow ofl/spacemono ofl/inter ofl/jetbrainsmono ofl/oswald
 Run:
     python3 scripts/build-fonts.py /tmp/gf
-Needs fontTools. Writes WOFF (zlib); WOFF2 needs the brotli module.
+Needs fontTools and brotli (pip install fonttools brotli). Writes WOFF2.
 """
 import os, sys
 from fontTools.ttLib import TTFont
@@ -20,11 +20,12 @@ GF = sys.argv[1] if len(sys.argv) > 1 else "/tmp/gf"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "assets", "fonts")
 os.makedirs(OUT, exist_ok=True)
+# index.html and 404.html preload the .woff2 files, so never fall back to WOFF.
 try:
     import brotli  # noqa: F401
-    FLAVOR, EXT, FMT = "woff2", "woff2", "woff2"
 except ImportError:
-    FLAVOR, EXT, FMT = "woff", "woff", "woff"
+    sys.exit("WOFF2 needs the brotli module: pip install brotli")
+FLAVOR, EXT, FMT = "woff2", "woff2", "woff2"
 
 # Latin + Latin-1 + Latin Extended-A (Portuguese, French, Spanish, German...) + punctuation, arrows, €, ™
 UNICODES = "U+0000-017F,U+0192,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-0301,U+0303,U+2000-206F,U+2074,U+20AC,U+2122,U+2190-2199,U+2212,U+2215,U+FEFF,U+FFFD"
