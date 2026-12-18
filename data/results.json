@@ -91,6 +91,17 @@
     "details": "3.8/180/42.2 km"
   },
   {
+    "date": "2024-06-16",
+    "race": "Belas Cross-Trail",
+    "location": "Serra da Carregueira, Portugal",
+    "type": "trail",
+    "distance": "21 km",
+    "time": "1:40:00",
+    "elevation": "650 m D+",
+    "place": "2nd overall",
+    "medal": "silver"
+  },
+  {
     "date": "2024-06-02",
     "race": "IRONMAN Hamburg",
     "location": "Germany",
@@ -99,6 +110,17 @@
     "time": "9:08:50",
     "place": "20th · M40-44",
     "details": "3.8/180/42.2 km"
+  },
+  {
+    "date": "2024-05-26",
+    "race": "Prémio Queluz-Belas",
+    "location": "Sintra, Portugal",
+    "type": "road",
+    "distance": "8.28 km",
+    "time": "0:28:29",
+    "pace": "3'26 pace",
+    "place": "1st overall",
+    "medal": "gold"
   },
   {
     "date": "2024-02-18",
@@ -131,6 +153,17 @@
     "details": "3.8/180/42.2 km"
   },
   {
+    "date": "2023-05-06",
+    "race": "Triton1 2023",
+    "location": "Lisbon, Portugal",
+    "type": "triathlon",
+    "distance": "Middle Distance",
+    "time": "4:37:48",
+    "details": "1.8/86/21 km",
+    "place": "3rd · M40-44",
+    "medal": "bronze"
+  },
+  {
     "date": "2022-10-15",
     "race": "IRONMAN Portugal-Cascais",
     "location": "Portugal",
@@ -149,6 +182,17 @@
     "time": "23:47:44",
     "elevation": "9,035 m D+",
     "place": "29th overall"
+  },
+  {
+    "date": "2021-07-04",
+    "race": "Montejunto Skymarathon",
+    "location": "Cadaval, Portugal",
+    "type": "trail",
+    "distance": "37.63 km",
+    "time": "5:18:39",
+    "elevation": "2,725 m D+",
+    "place": "3rd overall",
+    "medal": "bronze"
   },
   {
     "date": "2021-05-02",
@@ -171,6 +215,17 @@
     "elevation": "1,860 m D+",
     "place": "7th overall",
     "details": "Skyrunning 1,860 m D+"
+  },
+  {
+    "date": "2019-08-10",
+    "race": "Trail da Raia",
+    "location": "Sabugal, Portugal",
+    "type": "trail",
+    "distance": "21.40 km",
+    "time": "1:30:31",
+    "elevation": "467 m D+",
+    "place": "2nd overall",
+    "medal": "silver"
   },
   {
     "date": "2019-07-20",
