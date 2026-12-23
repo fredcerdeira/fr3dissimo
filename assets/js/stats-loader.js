@@ -17,7 +17,7 @@
   const SRC = (script && script.dataset.src) || "data/stats.json";
   const LOCALE = "en-GB";
   const ICONS = (script && script.dataset.icons) || "assets/icons/sessions.svg";
-  const SPORT = { swim: "Swim", bike: "Bike", run: "Run", multisport: "Race" };
+  const SPORT = { swim: "Swim", bike: "Bike", run: "Run", multisport: "Race", strength: "Gym", mobility: "Mobility" };
   // icon id in the sprite and the name screen readers hear in its place
   const SESSION = {
     swim: ["swim", "Swim"],
@@ -26,6 +26,8 @@
     run: ["run", "Run"],
     "run-indoor": ["run-indoor", "Indoor run"],
     multisport: ["race", "Race"],
+    strength: ["strength", "Gym"],
+    mobility: ["mobility", "Mobility"],
   };
   const SVG = "http://www.w3.org/2000/svg";
   const sessionType = (s) => SESSION[s.indoor ? `${s.sport}-indoor` : s.sport] || SESSION[s.sport] || [];
@@ -71,7 +73,8 @@
         ...stats.recent.map((s) => {
           const li = document.createElement("li");
           const dist = s.sport === "swim" ? `${nf(0).format(s.km * 1000)} m` : fmt.km(s.km);
-          li.append(...sessionIcon(s), `${fmt.date(s.date)} · ${dist} · ${fmt.duration(s.hours)}`);
+          // gym and mobility have no distance: show date and time only
+          li.append(...sessionIcon(s), [fmt.date(s.date), s.km > 0 && dist, fmt.duration(s.hours)].filter(Boolean).join(" · "));
           const [, label] = sessionType(s);
           if (label) li.title = label;
           return li;

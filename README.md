@@ -24,7 +24,7 @@ The pages and hosting files sit at the root. Everything the browser loads is in 
 | `404.html` | The "Wrong turn." page |
 | `assets/css/styles.css` | All the styling |
 | `tokens/*.tokens.json` | Design tokens: colours, fonts, spacing, icon size and the two themes (source of truth) |
-| `assets/icons/sessions.svg` | Session icons (swim, bike, run, indoor, race) used by the Latest sessions list |
+| `assets/icons/sessions.svg` | Session icons (swim, bike, run, indoor, race, gym, mobility) used by the Latest sessions list |
 | `assets/img/partners/*.svg` | Partner logo sources, one file per brand. Not published |
 | `assets/img/partners/sprite.svg` | Partner logo sprite, generated from the sources. Do not edit by hand |
 | `scripts/build-partner-sprite.mjs` | Builds `sprite.svg` from the SVG logos in `assets/img/partners/` |
@@ -207,6 +207,8 @@ The session icons in the Training section's Latest sessions list come from one S
 | `run` | Road and trail runs |
 | `run-indoor` | Runner on a treadmill: `treadmill_running`, `indoor_running`, `virtual_run` (Zwift Run) |
 | `race` | Multisport races |
+| `strength` | Gym and other strength training |
+| `mobility` | Mobility, flexibility, yoga and pilates |
 
 To use an icon:
 

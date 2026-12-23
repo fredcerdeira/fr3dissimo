@@ -22,7 +22,7 @@ const OUT = process.env.STATS_OUT || "data/stats.json";
 const PAGE = 99;           // the Personal API returns at most 99 per page
 const WEEKS = 12;          // weekly chart window
 const TYPICAL_WEEKS = 8;   // "typical week" = average of the last N full weeks
-const RECENT = 5;          // recent sessions shown on the site
+const RECENT = 7;          // recent sessions shown on the site
 const TZ = process.env.STATS_TZ || "Europe/Lisbon";
 
 // ---------- sport mapping ----------
@@ -34,6 +34,7 @@ export function sportOf(typeKey = "") {
   if (k.includes("cycl") || k.includes("bik") || k.includes("ride")) return "bike";
   if (k.includes("run")) return "run";
   if (k.includes("multi_sport") || k.includes("triathlon") || k.includes("duathlon")) return "multisport";
+  if (["mobility", "flexib", "stretch", "yoga", "pilates"].some((w) => k.includes(w))) return "mobility";
   if (k.includes("strength") || k.includes("training")) return "strength";
   return "other";
 }
@@ -262,7 +263,7 @@ export function buildStats(activities, now = new Date()) {
   const recent = [...norm]
     // newest first; two sessions on the same day are ordered by their start time
     .sort((x, y) => (x.start < y.start ? 1 : x.start > y.start ? -1 : 0))
-    .filter((a) => ["swim", "bike", "run", "multisport"].includes(a.sport))
+    .filter((a) => ["swim", "bike", "run", "multisport", "strength", "mobility"].includes(a.sport))
     .filter((a) => a.hours >= 10 / 60) // skip warm-ups, transitions and other short bits
     .slice(0, RECENT)
     .map((a) => ({
