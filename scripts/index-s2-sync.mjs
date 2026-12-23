@@ -94,6 +94,12 @@ async function main() {
   if (!Array.isArray(entries)) throw new Error("Unexpected answer: not a list of weigh-ins.");
   const readings = buildReadings(entries);
   if (entries.length && !readings.length) throw new Error("Unexpected answer: no usable weigh-ins.");
+  // Same weigh-ins as last time: leave the file alone, so there is no commit
+  const before = await readFile(OUT, "utf8").then(JSON.parse).catch(() => null);
+  if (before && JSON.stringify(before.readings) === JSON.stringify(readings)) {
+    console.log("No new weigh-ins.");
+    return;
+  }
   await mkdir(dirname(OUT), { recursive: true });
   await writeFile(OUT, JSON.stringify({ updatedAt: now.toISOString(), readings }, null, 1) + "\n");
   const has = (k) => readings.filter((r) => r[k] !== null).length;

@@ -250,7 +250,7 @@ Don't edit `data/stats.json` by hand. Every training number on the site should b
 
 ## Index S2 scale
 
-`.github/workflows/index-s2-sync.yml` runs every day at about 09:43 Lisbon time (or from the Actions tab). It calls `scripts/index-s2-sync.mjs`, which writes the last 90 days of weigh-ins to `index.s2/data.json`: date, weight, body fat, muscle mass and body water. An iPhone widget reads that file from GitHub. It is not copied to the site, but this repository is public, so anyone can read it. It uses the same `GARMIN_API_KEY` secret.
+`.github/workflows/index-s2-sync.yml` runs every 2 hours (or from the Actions tab) and commits only when there is a new weigh-in. It calls `scripts/index-s2-sync.mjs`, which writes the last 90 days of weigh-ins to `index.s2/data.json`: date, weight, body fat, muscle mass and body water. An iPhone widget reads that file from GitHub. It is not copied to the site, but this repository is public, so anyone can read it. It uses the same `GARMIN_API_KEY` secret.
 
 ```sh
 S2_OUT=/tmp/s2.json node scripts/index-s2-sync.mjs --from-file sample/weigh-ins.json
