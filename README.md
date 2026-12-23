@@ -36,6 +36,7 @@ The pages and hosting files sit at the root. Everything the browser loads is in 
 | `assets/js/*.js` | Motion, the results list and the stats loader |
 | `data/results.json` | Race results, edited by hand |
 | `data/stats.json` | Training numbers, written by the Garmin sync only |
+| `index.s2/data.json` | Scale readings for the iPhone widget, written by the Index S2 sync only. Not part of the site |
 | `assets/img/` | Photos (JPEG plus a generated AVIF of each), and all partner logos in `assets/img/partners/` (PNG, SVG sources and the sprite) |
 | `scripts/build-photos.py` | Builds the `.avif` copy of each photo |
 | `assets/icons/` | Favicon, app icons and the session icon sprite |
@@ -246,6 +247,14 @@ STATS_OUT=/tmp/stats.json node scripts/garmin-sync.mjs --from-file sample/activi
 Without `STATS_OUT` it overwrites the real `data/stats.json` with sample numbers.
 
 Don't edit `data/stats.json` by hand. Every training number on the site should be checkable against Garmin.
+
+## Index S2 scale
+
+`.github/workflows/index-s2-sync.yml` runs every day at about 09:43 Lisbon time (or from the Actions tab). It calls `scripts/index-s2-sync.mjs`, which writes the last 90 days of weigh-ins to `index.s2/data.json`: date, weight, body fat, muscle mass and body water. An iPhone widget reads that file from GitHub. It is not copied to the site, but this repository is public, so anyone can read it. It uses the same `GARMIN_API_KEY` secret.
+
+```sh
+S2_OUT=/tmp/s2.json node scripts/index-s2-sync.mjs --from-file sample/weigh-ins.json
+```
 
 ## Deploy
 
