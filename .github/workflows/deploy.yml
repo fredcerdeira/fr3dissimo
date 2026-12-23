@@ -52,7 +52,7 @@ jobs:
         run: |
           cd _site
           for page in index.html 404.html; do
-            for f in $(grep -oE '(href|src)="/?assets/[^"?]+\.(css|js)"' "$page" | sed -E 's/^[a-z]+="([^"]+)"$/\1/' | sort -u); do
+            for f in $(grep -oE '(href|src)="/?assets/[^"?]+\.(css|js)"|data-icons="/?assets/[^"?]+\.svg"' "$page" | sed -E 's/^[a-z-]+="([^"]+)"$/\1/' | sort -u); do
               v=$(sha256sum "${f#/}" | cut -c1-8)
               sed -i "s#\"$f\"#\"$f?v=$v\"#g" "$page"
               echo "$page: $f?v=$v"
