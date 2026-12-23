@@ -7,8 +7,8 @@
 // printed either, because the logs of a public repository are public.
 //
 // Usage:
-//   GARMIN_API_KEY=... node scripts/index-s2-sync.mjs
-//   S2_OUT=/tmp/s2.json node scripts/index-s2-sync.mjs --from-file sample/weigh-ins.json   (offline test)
+//   GARMIN_API_KEY=... node scripts/garmin-index-s2-sync.mjs
+//   S2_OUT=/tmp/s2.json node scripts/garmin-index-s2-sync.mjs --from-file sample/weigh-ins.json   (offline test)
 //
 // Requires Node 18+ (built-in fetch). No dependencies.
 
