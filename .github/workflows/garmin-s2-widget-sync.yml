@@ -1,4 +1,4 @@
-name: Garmin Index S2 sync
+name: Garmin S2 widget sync
 
 on:
   schedule:
@@ -7,14 +7,14 @@ on:
   push:                     # also re-run when the sync code changes
     branches: [main]
     paths:
-      - "scripts/garmin-index-s2-sync.mjs"
-      - ".github/workflows/garmin-index-s2-sync.yml"
+      - "scripts/garmin-s2-widget-sync.mjs"
+      - ".github/workflows/garmin-s2-widget-sync.yml"
 
 permissions:
   contents: write
 
 concurrency:
-  group: garmin-index-s2-sync
+  group: garmin-s2-widget-sync
   cancel-in-progress: false
 
 jobs:
@@ -32,7 +32,7 @@ jobs:
       - name: Pull weigh-ins and build index.s2/data.json
         env:
           GARMIN_API_KEY: ${{ secrets.GARMIN_API_KEY }}
-        run: node scripts/garmin-index-s2-sync.mjs
+        run: node scripts/garmin-s2-widget-sync.mjs
 
       - name: Commit
         run: |
