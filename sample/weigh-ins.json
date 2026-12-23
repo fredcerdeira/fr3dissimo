@@ -1,5 +1,0 @@
-[
-  { "calendarDate": "2026-01-03", "timestampGMT": 1767423600000, "weight": 80200, "bodyFat": 20.04, "bodyWater": 58.4, "muscleMass": 36100 },
-  { "calendarDate": "2026-01-02", "timestampGMT": 1767337200000, "weight": 80500, "bodyFat": 20.2, "bodyWater": 58.1, "muscleMass": 36000 },
-  { "calendarDate": "2026-01-02", "timestampGMT": 1767380400000, "weight": 81000, "bodyFat": null, "bodyWater": null, "muscleMass": null }
-]
