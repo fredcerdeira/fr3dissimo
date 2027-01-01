@@ -1,34 +1,34 @@
 {
-  "updatedAt": "2026-12-31T22:40:58.443Z",
-  "year": 2026,
+  "updatedAt": "2027-01-01T13:44:56.950Z",
+  "year": 2027,
   "ytd": {
     "swim": {
-      "count": 89,
-      "km": 218.2,
-      "hours": 67.5
+      "count": 0,
+      "km": 0,
+      "hours": 0
     },
     "bike": {
-      "count": 158,
-      "km": 8257.9,
-      "hours": 280.1
+      "count": 0,
+      "km": 0,
+      "hours": 0
     },
     "run": {
-      "count": 165,
-      "km": 2131.1,
-      "hours": 169.2
+      "count": 0,
+      "km": 0,
+      "hours": 0
     },
     "total": {
-      "count": 468,
-      "km": 10645.2,
-      "hours": 540.3
+      "count": 1,
+      "km": 1.5,
+      "hours": 0.3
     },
-    "elevationM": 108275,
+    "elevationM": 14,
     "trail": {
-      "count": 10,
-      "km": 121.6,
-      "hours": 10.8,
-      "elevationM": 1649,
-      "longestKm": 21.5
+      "count": 0,
+      "km": 0,
+      "hours": 0,
+      "elevationM": 0,
+      "longestKm": 0
     }
   },
   "typicalWeek": {
@@ -132,8 +132,8 @@
       "swim": 2.17,
       "bike": 1.27,
       "run": 0,
-      "other": 0.6,
-      "hours": 4.04
+      "other": 0.92,
+      "hours": 4.36
     }
   ],
   "recent": [
