@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T22:46:25.864Z",
+  "updatedAt": "2027-01-02T12:21:02.556Z",
   "year": 2027,
   "ytd": {
     "swim": {
@@ -18,11 +18,11 @@
       "hours": 0
     },
     "total": {
-      "count": 2,
-      "km": 68.6,
-      "hours": 2.1
+      "count": 3,
+      "km": 70.2,
+      "hours": 2.5
     },
-    "elevationM": 415,
+    "elevationM": 439,
     "trail": {
       "count": 0,
       "km": 0,
@@ -132,8 +132,8 @@
       "swim": 2.17,
       "bike": 3.01,
       "run": 0,
-      "other": 0.92,
-      "hours": 6.1
+      "other": 1.37,
+      "hours": 6.54
     }
   ],
   "recent": [
